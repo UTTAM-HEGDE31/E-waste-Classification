@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: ./flask-backend
+    image: mini-backend:latest
+    container_name: mini-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - DATABASE_URL=sqlite:///pickups.db
+    volumes:
+      - backend_data:/app
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      args:
+        VITE_BACKEND_URL: http://mini-backend:5000
+        VITE_FLASK_API_URL: http://mini-backend:5000/predict
+    image: mini-frontend:latest
+    container_name: mini-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  backend_data:
+
+

@@ -1,0 +1,11 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+*.log
+*.db
+.venv
+.env
+instance/
+# TensorFlow wheel caches etc.
+pip-wheel-metadata
