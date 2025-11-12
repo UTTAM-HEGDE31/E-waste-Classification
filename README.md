@@ -107,12 +107,41 @@ VITE_BACKEND_URL=http://127.0.0.1:5000
 VITE_FLASK_API_URL=http://127.0.0.1:5000/predict
 ```
 
-5. **Run the application**
+5. **Run setup script (installs all dependencies)**
+
+**Windows:**
+```bash
+powershell -ExecutionPolicy Bypass -File setup.ps1
+```
+
+**Linux/Mac:**
+```bash
+chmod +x setup.sh
+./setup.sh
+```
+
+**Or manually:**
+```bash
+# Install frontend dependencies
+npm install
+
+# Install backend dependencies
+cd flask-backend
+python -m venv .venv
+.venv\Scripts\activate  # Windows
+# source .venv/bin/activate  # Linux/Mac
+pip install -r requirements.txt
+cd ..
+```
+
+6. **Run the application**
 
 **Option A: Without Docker**
 ```bash
 # Terminal 1 - Backend
 cd flask-backend
+.venv\Scripts\activate  # Windows
+# source .venv/bin/activate  # Linux/Mac
 python app.py
 
 # Terminal 2 - Frontend
@@ -124,9 +153,24 @@ npm run dev
 docker-compose up -d
 ```
 
-6. **Access the application**
+7. **Access the application**
 - Frontend: http://localhost:8080 (or http://localhost:5173)
 - Backend: http://localhost:5000
+
+## 🧹 Cleanup (Before Git Commit)
+
+To reduce project size from 4GB to ~250MB:
+
+```bash
+# Windows
+powershell -ExecutionPolicy Bypass -File cleanup.ps1
+
+# Linux/Mac
+chmod +x cleanup.sh
+./cleanup.sh
+```
+
+This removes `node_modules`, `.venv`, and build artifacts. Run `setup.ps1` or `setup.sh` to restore them.
 
 ## 📖 How can I edit this code?
 

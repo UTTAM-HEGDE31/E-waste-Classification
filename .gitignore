@@ -25,6 +25,17 @@ venv/
 env/
 **/.venv/
 **/venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Flask
+instance/
+.webassets-cache
+
+# Large model files (download separately or use Git LFS)
+**/e-waste-model.h5
 
 # Firebase service account keys
 **/serviceAccountKey.json
