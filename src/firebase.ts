@@ -3,6 +3,7 @@
 import { initializeApp, FirebaseApp } from "firebase/app";
 import { getAuth, Auth } from "firebase/auth";
 import { getFirestore, Firestore } from "firebase/firestore";
+import { getStorage, FirebaseStorage } from "firebase/storage";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
@@ -37,6 +38,7 @@ if (missingVars.length > 0) {
 let app: FirebaseApp | null = null;
 let auth: Auth | null = null;
 let db: Firestore | null = null;
+let storage: FirebaseStorage | null = null;
 
 // Initialize Firebase asynchronously to avoid blocking app startup
 const initFirebase = () => {
@@ -48,6 +50,7 @@ const initFirebase = () => {
             app = initializeApp(firebaseConfig);
             auth = getAuth(app);
             db = getFirestore(app);
+            storage = getStorage(app);
             console.log('✅ Firebase initialized successfully');
         } else {
             console.warn('⚠️ Firebase not initialized: Missing required credentials');
@@ -65,5 +68,5 @@ if (typeof window !== 'undefined') {
 }
 
 // Export Firebase services (may be null if initialization failed)
-export { auth, db };
+export { auth, db, storage };
 export default app;

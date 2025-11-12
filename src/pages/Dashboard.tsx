@@ -73,17 +73,37 @@ const PickupCard = ({ pickupId }: { pickupId: any }) => {
   const renderAnalysisSection = () => {
     switch (pickup.eWasteClassificationStatus) {
       case 'completed':
+        const confidence = pickup.eWasteClassificationConfidence || 0;
+        const isVerified = confidence >= 0.80; // 80% threshold for verification
+        const needsReview = confidence < 0.80;
+        
         return (
           <div className="mt-2 space-y-2">
+            {isVerified ? (
+              <div className="flex items-center gap-2 p-2 bg-green-50 border border-green-200 rounded-lg">
+                <span className="font-semibold text-green-700">✅ Verified:</span>
+                <Badge variant="default" className="capitalize text-lg px-3 py-1 bg-green-600">
+                  {pickup.eWasteClassification}
+                </Badge>
+              </div>
+            ) : (
+              <div className="flex items-center gap-2 p-2 bg-orange-50 border border-orange-200 rounded-lg">
+                <span className="font-semibold text-orange-700">⚠️ Flagged:</span>
+                <Badge variant="secondary" className="capitalize text-lg px-3 py-1 bg-orange-500 text-white">
+                  Requires Manual Review
+                </Badge>
+              </div>
+            )}
             <div className="flex items-center gap-2">
-              <span className="font-semibold text-green-600">✅ Detected:</span>
-              <Badge variant="default" className="capitalize text-lg px-3 py-1">
+              <span className="text-sm text-muted-foreground">Detected:</span>
+              <Badge variant="outline" className="capitalize">
                 {pickup.eWasteClassification}
               </Badge>
             </div>
             {pickup.eWasteClassificationConfidence && (
               <div className="text-xs text-muted-foreground">
-                Confidence: {(pickup.eWasteClassificationConfidence * 100).toFixed(1)}%
+                Confidence: {(confidence * 100).toFixed(1)}%
+                {needsReview && <span className="text-orange-600 ml-2">(Below 80% threshold)</span>}
               </div>
             )}
           </div>

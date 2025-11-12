@@ -15,7 +15,7 @@ interface Profile {
   full_name: string | null;
   email: string | null;
   phone: string | null;
-  role: 'user' | 'admin' | 'recycler';
+  role: 'user' | 'admin' | 'recycler' | 'supervisor';
   address: string | null;
 }
 
@@ -23,7 +23,7 @@ interface AuthContextType {
   user: FirebaseUser | null;
   session: null;
   profile: Profile | null;
-  signUp: (email: string, password: string, fullName: string, role: 'user' | 'admin' | 'recycler') => Promise<{ error: any }>;
+  signUp: (email: string, password: string, fullName: string, role: 'user' | 'admin' | 'recycler' | 'supervisor') => Promise<{ error: any }>;
   signIn: (email: string, password: string) => Promise<{ error: any }>;
   signOut: () => Promise<{ error: any }>;
   loading: boolean;
@@ -116,7 +116,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     checkAuth();
   }, []);
 
-  const signUp = async (email: string, password: string, fullName: string, role: 'user' | 'admin' | 'recycler') => {
+  const signUp = async (email: string, password: string, fullName: string, role: 'user' | 'admin' | 'recycler' | 'supervisor') => {
     if (!isFirebaseAvailable()) {
       const error = new Error('Firebase is not configured. Please check your .env file.');
       toast({

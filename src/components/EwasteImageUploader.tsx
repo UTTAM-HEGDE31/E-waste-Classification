@@ -4,7 +4,7 @@ import { apiPatch } from '@/lib/api';
 import { Progress } from './ui/progress';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
-import { useToast } from '../hooks/use-toast'; // Assuming you have this from shadcn
+import { useToast } from '../hooks/use-toast';
 
 // The URL of your Flask server (configurable via Vite env)
 const FLASK_API_URL =
@@ -84,12 +84,26 @@ export function EwasteImageUploader({ pickupId }: EwasteImageUploaderProps) {
   };
 
   return (
-    <div className="flex items-center space-x-2">
-      <Input type="file" onChange={handleFileChange} accept="image/*" disabled={isUploading} />
-      <Button onClick={handleUpload} disabled={!file || isUploading}>
-        {isUploading ? 'Analyzing...' : 'Upload Image'}
-      </Button>
-      {isUploading && <Progress value={undefined} className="w-24 animate-pulse" />}
+    <div className="space-y-2">
+      <div className="flex items-center space-x-2">
+        <Input type="file" onChange={handleFileChange} accept="image/*" disabled={isUploading} />
+        <Button onClick={handleUpload} disabled={!file || isUploading} className="min-w-32">
+          {isUploading ? (
+            <>
+              <span className="animate-spin mr-2">⚙️</span>
+              Analyzing...
+            </>
+          ) : (
+            'Upload Image'
+          )}
+        </Button>
+      </div>
+      {isUploading && (
+        <div className="flex items-center gap-2 text-sm text-blue-600">
+          <Progress value={undefined} className="flex-1 animate-pulse" />
+          <span>Processing image...</span>
+        </div>
+      )}
     </div>
   );
 }

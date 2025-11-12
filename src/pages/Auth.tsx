@@ -20,7 +20,7 @@ const signUpSchema = z.object({
   password: z.string().min(6, 'Password must be at least 6 characters'),
   confirmPassword: z.string(),
   fullName: z.string().min(2, 'Full name must be at least 2 characters'),
-  role: z.enum(['user', 'admin', 'recycler']),
+  role: z.enum(['user', 'admin', 'recycler', 'supervisor']),
 }).refine((data) => data.password === data.confirmPassword, {
   message: "Passwords don't match",
   path: ["confirmPassword"],
@@ -34,7 +34,7 @@ const Auth = () => {
     password: '',
     confirmPassword: '',
     fullName: '',
-    role: 'user' as 'user' | 'admin' | 'recycler',
+    role: 'user' as 'user' | 'admin' | 'recycler' | 'supervisor',
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   
@@ -49,8 +49,8 @@ const Auth = () => {
     }
     
     const role = searchParams.get('role');
-    if (role && ['user', 'admin', 'recycler'].includes(role)) {
-      setFormData(prev => ({ ...prev, role: role as 'user' | 'admin' | 'recycler' }));
+    if (role && ['user', 'admin', 'recycler', 'supervisor'].includes(role)) {
+      setFormData(prev => ({ ...prev, role: role as 'user' | 'admin' | 'recycler' | 'supervisor' }));
     }
   }, [searchParams]);
 
@@ -206,7 +206,7 @@ const Auth = () => {
                 
                 <div className="space-y-2">
                   <Label htmlFor="role">Account Type</Label>
-                  <Select value={formData.role} onValueChange={(value: 'user' | 'admin' | 'recycler') => handleInputChange('role', value)}>
+                  <Select value={formData.role} onValueChange={(value: 'user' | 'admin' | 'recycler' | 'supervisor') => handleInputChange('role', value)}>
                     <SelectTrigger>
                       <SelectValue placeholder="Select your role" />
                     </SelectTrigger>

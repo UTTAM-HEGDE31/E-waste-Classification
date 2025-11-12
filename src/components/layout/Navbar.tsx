@@ -122,6 +122,12 @@ const Navbar = () => {
                         <span>Admin Panel</span>
                       </DropdownMenuItem>
                     )}
+                    {(profile?.role === 'admin' || profile?.role === 'supervisor') && (
+                      <DropdownMenuItem onClick={() => navigate('/supervisor')}>
+                        <Shield className="mr-2 h-4 w-4" />
+                        <span>Supervisor Dashboard</span>
+                      </DropdownMenuItem>
+                    )}
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={() => signOut()}>
                       <LogOut className="mr-2 h-4 w-4" />

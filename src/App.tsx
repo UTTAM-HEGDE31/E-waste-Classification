@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/hooks/useAuth";
 import ErrorBoundary from "./components/ErrorBoundary";
+import { ProtectedRoute } from "./components/ProtectedRoute";
 
 // Lazy load Navbar and Footer for faster initial load
 const Navbar = lazy(() => import("./components/layout/Navbar"));
@@ -19,6 +20,7 @@ const Guidelines = lazy(() => import("./pages/Guidelines"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Feedback = lazy(() => import("./pages/Feedback"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const SupervisorDashboard = lazy(() => import("./pages/SupervisorDashboard"));
 const Contact = lazy(() => import("./pages/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Chat = lazy(() => import("./pages/Chat"));
@@ -57,16 +59,27 @@ const App = () => (
               <main className="flex-1">
                 <Suspense fallback={<PageLoader />}>
                   <Routes>
+                    {/* Public routes */}
                     <Route path="/" element={<Home />} />
                     <Route path="/auth" element={<Auth />} />
-                    <Route path="/pickup" element={<Pickup />} />
                     <Route path="/guidelines" element={<Guidelines />} />
-                    <Route path="/dashboard" element={<Dashboard />} />
-                    <Route path="/feedback" element={<Feedback />} />
-                    <Route path="/admin" element={<AdminDashboard />} />
                     <Route path="/contact" element={<Contact />} />
-                    <Route path="/chat" element={<Chat />} />
-                    <Route path="/firebase-debug" element={<FirebaseDebug />} />
+                    
+                    {/* Protected routes - require authentication */}
+                    <Route path="/pickup" element={<ProtectedRoute><Pickup /></ProtectedRoute>} />
+                    <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+                    <Route path="/feedback" element={<ProtectedRoute><Feedback /></ProtectedRoute>} />
+                    <Route path="/chat" element={<ProtectedRoute><Chat /></ProtectedRoute>} />
+                    
+                    {/* Admin only routes */}
+                    <Route path="/admin" element={<ProtectedRoute allowedRoles={['admin']}><AdminDashboard /></ProtectedRoute>} />
+                    
+                    {/* Supervisor and Admin routes */}
+                    <Route path="/supervisor" element={<ProtectedRoute allowedRoles={['admin', 'supervisor']}><SupervisorDashboard /></ProtectedRoute>} />
+                    
+                    {/* Debug route (protected) */}
+                    <Route path="/firebase-debug" element={<ProtectedRoute><FirebaseDebug /></ProtectedRoute>} />
+                    
                     {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                     <Route path="*" element={<NotFound />} />
                   </Routes>

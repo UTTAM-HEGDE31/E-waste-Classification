@@ -18,8 +18,15 @@ services:
     build:
       context: .
       args:
-        VITE_BACKEND_URL: http://mini-backend:5000
-        VITE_FLASK_API_URL: http://mini-backend:5000/predict
+        VITE_BACKEND_URL: http://localhost:5000
+        VITE_FLASK_API_URL: http://localhost:5000/predict
+        VITE_FIREBASE_API_KEY: AIzaSyCGja8I1dDxmeat_jM5mGeshwkCiJMfmns
+        VITE_FIREBASE_AUTH_DOMAIN: recircuit-96f4e.firebaseapp.com
+        VITE_FIREBASE_PROJECT_ID: recircuit-96f4e
+        VITE_FIREBASE_STORAGE_BUCKET: recircuit-96f4e.firebasestorage.app
+        VITE_FIREBASE_MESSAGING_SENDER_ID: 389721711450
+        VITE_FIREBASE_APP_ID: 1:389721711450:web:27dddda87b89558ad88963
+        VITE_FIREBASE_MEASUREMENT_ID: G-KP1T2H74M1
     image: mini-frontend:latest
     container_name: mini-frontend
     ports:

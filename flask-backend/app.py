@@ -60,8 +60,13 @@ def _load_class_names(defaults: list[str]) -> list[str]:
 
 # Load your trained ML model ONCE when the server starts
 MODEL_PATH = os.path.join(os.path.dirname(__file__), "e-waste-model.h5")
-model = tf.keras.models.load_model(MODEL_PATH)
-print("Model loaded successfully.")
+try:
+    model = tf.keras.models.load_model(MODEL_PATH, compile=False)
+    print("Model loaded successfully.")
+except Exception as e:
+    print(f"Warning: Could not load model: {e}")
+    print("Server will run without ML predictions (using fallback methods)")
+    model = None
 
 # Prefer labels from labels.txt (one label per line) if present
 CLASS_NAMES = _load_class_names(['laptop', 'phone', 'battery', 'tablet', 'keyboard', 'mouse', 'monitor', 'charger', 'headphones', 'speaker', 'camera', 'game-console', 'router', 'printer', 'hard-drive', 'memory-card', 'cable', 'other-electronics'])
@@ -314,6 +319,8 @@ def predict():
         if not device_detected:
             # LAYER 2: Model prediction with strict validation
             try:
+                if model is None:
+                    raise Exception("Model not loaded")
                 prediction = model.predict(image_array, verbose=0)
                 raw_confidence = float(prediction[0][0])
                 
@@ -326,7 +333,7 @@ def predict():
                 elif raw_confidence < 0.2:  # Very confident not-battery
                     predicted_class_name = 'not-battery'
                     confidence = 1.0 - raw_confidence
-            else:
+                else:
                     # LAYER 3: Image analysis fallback for uncertain cases
                     print("Model uncertain, using image analysis...")
                     predicted_class_name, confidence = analyze_image_features(image, image_array)
